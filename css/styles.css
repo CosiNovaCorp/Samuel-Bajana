@@ -1,0 +1,112 @@
+/* ============ 1. VARIABLES DE DISEÑO ============ */
+:root{
+  --crema:#e9833f;        /* naranja crema (fondo principal) */
+  --crema-suave:#f0a066;  /* variante clara para detalles */
+  --negro:#1b1512;        /* negro cálido */
+  --blanco:#ffffff;       /* letras */
+  --vidrio:rgba(0,0,0,.28);
+  --radio:18px;
+  --fuente:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;font-family:var(--fuente);background:var(--crema);color:var(--blanco);line-height:1.6}
+img,svg{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blanco);outline-offset:3px}
+
+/* ============ 2. ESTRUCTURA GENERAL ============ */
+.wrap{width:min(1100px,92%);margin-inline:auto}
+section{padding:5rem 0}
+.oscuro{background:var(--negro)}
+h1,h2,h3{line-height:1.15;margin:0 0 .6em;letter-spacing:-.02em}
+h1{font-size:clamp(2.3rem,6vw,4.2rem);font-weight:800}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:750}
+h3{font-size:1.2rem}
+p{margin:0 0 1em}
+.btn{display:inline-block;background:var(--blanco);color:var(--negro);text-decoration:none;
+  padding:.9rem 1.8rem;border:0;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--crema-suave)}
+.btn.negro{background:var(--negro);color:var(--blanco)}
+
+/* ============ 3. ENCABEZADO ============ */
+.top{position:absolute;inset:0 0 auto 0;z-index:5;padding-top:env(safe-area-inset-top,0px)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0}
+.logo{font-weight:800;font-size:1.4rem;text-decoration:none;letter-spacing:-.03em}
+nav ul{display:flex;gap:1.5rem;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-weight:600}
+nav ul a:hover{text-decoration:underline}
+
+/* ============ 4. HERO ============ */
+.hero{position:relative;padding:9rem 0 5rem;overflow:hidden;
+  background:radial-gradient(circle at 80% 20%,var(--crema-suave),var(--crema) 55%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero p.sub{font-size:1.2rem;max-width:34em;text-shadow:0 1px 6px rgba(0,0,0,.25)}
+.hero h1{text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.hero .acciones{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem}
+.escena{background:var(--negro);border-radius:28px;padding:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;
+  box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(2deg)}
+.escena svg{width:100%;height:auto;background:rgba(255,255,255,.06);border-radius:14px;padding:.8rem}
+
+/* ============ 5. BENEFICIOS ============ */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.tarjeta{background:var(--vidrio);border-radius:var(--radio);padding:2rem}
+.tarjeta .ico{width:56px;height:56px;border-radius:50%;background:var(--crema);display:grid;place-items:center;margin-bottom:1rem}
+.tarjeta .ico svg{width:28px;height:28px}
+.centro{text-align:center;max-width:36em;margin:0 auto 3rem}
+
+/* ============ 6. PRODUCTOS ============ */
+.productos{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.prod{background:var(--negro);border-radius:var(--radio);padding:1.2rem;text-align:center}
+.prod .foto{background:#f3c99c;border-radius:12px;aspect-ratio:1/1;overflow:hidden;margin-bottom:.8rem}
+.prod .foto img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .4s}
+.prod:hover .foto img{transform:scale(1.07)}
+.prod p{margin:0;opacity:.85;font-size:.95rem}
+
+/* ============ 7. SOBRE NOSOTROS ============ */
+.nosotros .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.cifras{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.cifras div{background:var(--crema);border-radius:var(--radio);padding:1.4rem;text-align:center}
+.cifras strong{display:block;font-size:2rem}
+
+/* ============ 8. TESTIMONIOS ============ */
+.cita{background:var(--negro);border-radius:var(--radio);padding:2rem;margin:0}
+.cita p{font-size:1.05rem}
+.cita cite{font-style:normal;font-weight:700}
+.cita small{display:block;font-weight:400;opacity:.8}
+
+/* ============ 9. FORMULARIO ============ */
+form{max-width:640px;margin:0 auto;display:grid;gap:1rem}
+label{font-weight:600;display:grid;gap:.4rem}
+input,textarea{font:inherit;padding:.85rem 1rem;border-radius:12px;border:2px solid transparent;background:var(--blanco);color:var(--negro)}
+input:focus,textarea:focus{border-color:var(--crema);outline:none}
+textarea{min-height:130px;resize:vertical}
+#msg{min-height:1.5em;font-weight:700;text-align:center}
+
+/* ============ 10. FOOTER ============ */
+.pie{background:#000;padding:3rem 0 2rem;text-align:center}
+.redes{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin:1rem 0 1.5rem}
+.redes a{border:2px solid var(--crema);border-radius:999px;padding:.5rem 1.2rem;text-decoration:none;font-weight:600;transition:background .2s}
+.redes a:hover{background:var(--crema)}
+.pie small{opacity:.7}
+
+/* ============ 11. ANIMACIONES AL HACER SCROLL ============ */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+}
+
+/* ============ 12. RESPONSIVE ============ */
+@media (max-width:900px){
+  .hero .wrap,.nosotros .wrap{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr}
+  .productos{grid-template-columns:1fr 1fr}
+  .escena{transform:none}
+  nav ul{display:none}
+  section{padding:3.5rem 0}
+}
